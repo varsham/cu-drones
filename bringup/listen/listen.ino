@@ -2,7 +2,7 @@
 // catches the "CUDRONE7" packets. prints the 8 channels 10 times a second,
 // and once a second: packets/s, how many got lost, the longest silence between two packets, and how loud (rssi).
 //
-// channels: ch0 throttle pot, ch1 joystick x, ch2 joystick y, ch3 joystick button, ch4-7 spare (see beacon.ino)
+// channels, standard rc 1000-2000 (see beacon.ino): ch0 throttle, ch1 roll, ch2 pitch, ch3 yaw, ch4 arm, ch5 button, ch6-7 spare
 // pass: ~1000/s, lost ~0-2%, worst gap a few ms, rssi around -30 to -70. move a stick, its number moves.
 // worst gap is the one that matters for flying: it's the longest the drone went without a fresh command.
 
@@ -69,7 +69,7 @@ void loop() {
   if (millis() - lastPrintMs >= 100) {
     lastPrintMs = millis();
     if (got > 0 && micros() - lastRxUs < 100000) // heard something in the last 100 ms
-      Serial.printf("pot %4u  joy x %4u  y %4u  btn %u  |  spare %u %u %u %u\n",
+      Serial.printf("thr %4u  roll %4u  pitch %4u  yaw %4u  arm %4u  btn %4u  |  spare %u %u\n",
                     ch[0], ch[1], ch[2], ch[3], ch[4], ch[5], ch[6], ch[7]);
   }
 
