@@ -260,11 +260,12 @@ void loop() {
   }
 
   // 10x a second, where every control is, 0 to 1 (0 = all the way one way, 0.5 = middle, 1 = all the way the other).
-  // straight off the pins: raw reading / 4095, the full range the adc reads. (what goes over the radio is still 1000-2000)
+  // this is exactly what's being sent ((channel - 1000) / 1000), so it matches listen's screen on the flight controller.
+  // (raw pin readings: type w)
   if (!watching && calStage == 0 && millis() - lastShowMs >= 100) {
     lastShowMs = millis();
-    Serial.printf("pot %.3f   x %.3f   y %.3f   button %d   %s   |  %lu/s sent, %lu failed\n",
-                  rawPot / 4095, rawX / 4095, rawY / 4095, p.ch[5] > 1500 ? 1 : 0, armed ? "ARMED" : "disarmed",
-                  rateShown, failedShown);
+    Serial.printf("thr %.3f   roll %.3f   pitch %.3f   yaw %.3f   %s   button %d   |  %lu/s sent, %lu failed\n",
+                  (p.ch[0] - 1000) / 1000.0, (p.ch[1] - 1000) / 1000.0, (p.ch[2] - 1000) / 1000.0, (p.ch[3] - 1000) / 1000.0,
+                  armed ? "ARMED" : "disarmed", p.ch[5] > 1500 ? 1 : 0, rateShown, failedShown);
   }
 }

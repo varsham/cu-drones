@@ -3,6 +3,7 @@
 // and once a second: packets/s, how many got lost, the longest silence between two packets, and how loud (rssi).
 //
 // channels, standard rc 1000-2000 (see beacon.ino): ch0 throttle, ch1 roll, ch2 pitch, ch3 yaw, ch4 arm, ch5 button, ch6-7 spare
+// printed as 0 to 1 so it reads the same as the transmitter's screen
 // pass: ~1000/s, lost ~0-2%, worst gap a few ms, rssi around -30 to -70. move a stick, its number moves.
 // worst gap is the one that matters for flying: it's the longest the drone went without a fresh command.
 
@@ -69,8 +70,11 @@ void loop() {
   if (millis() - lastPrintMs >= 100) {
     lastPrintMs = millis();
     if (got > 0 && micros() - lastRxUs < 100000) // heard something in the last 100 ms
-      Serial.printf("thr %4u  roll %4u  pitch %4u  yaw %4u  arm %4u  btn %4u  |  spare %u %u\n",
-                    ch[0], ch[1], ch[2], ch[3], ch[4], ch[5], ch[6], ch[7]);
+      // shown 0 to 1, same as the transmitter's screen: 0 = all the way one way, 0.5 = middle, 1 = all the way the other.
+      // (the radio carries 1000-2000, the standard rc range. (value - 1000) / 1000 turns that into 0-1)
+      Serial.printf("thr %.3f   roll %.3f   pitch %.3f   yaw %.3f   %s   button %d\n",
+                    (ch[0] - 1000) / 1000.0, (ch[1] - 1000) / 1000.0, (ch[2] - 1000) / 1000.0, (ch[3] - 1000) / 1000.0,
+                    ch[4] > 1500 ? "ARMED" : "disarmed", ch[5] > 1500 ? 1 : 0);
   }
 
   // once a second, link health

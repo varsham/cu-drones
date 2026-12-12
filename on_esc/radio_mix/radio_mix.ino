@@ -202,8 +202,8 @@ void printTask(void *param) {
     }
 
     if (xQueueReceive(q, s, pdMS_TO_TICKS(10))) {
-      Serial.printf("%s %s | thr %4.0f roll %4.0f pitch %4.0f | gyro r:%6.1f p:%6.1f y:%6.1f | M1:%4.1f M2:%4.1f M3:%4.1f M4:%4.1f %%\n",
-                    s[11] ? "link" : "NO LINK", s[10] ? "ARMED   " : "disarmed", s[7], s[8], s[9],
+      Serial.printf("%s %s | thr %.2f roll %.2f pitch %.2f | gyro r:%6.1f p:%6.1f y:%6.1f | M1:%4.1f M2:%4.1f M3:%4.1f M4:%4.1f %%\n",
+                    s[11] ? "link" : "NO LINK", s[10] ? "ARMED   " : "disarmed", (s[7] - 1000) / 1000, (s[8] - 1000) / 1000, (s[9] - 1000) / 1000, // sticks 0-1
                     s[0], s[1], s[2], s[3] * 100, s[4] * 100, s[5] * 100, s[6] * 100);
     }
 
